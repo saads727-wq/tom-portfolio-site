@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Faculty Student Showcase – Executive</title>
+  <link rel="stylesheet" href="../themes/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(246,195,67,.18), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(103,183,255,.12), transparent 20%),
+        linear-gradient(180deg, #09101d 0%, #0b1525 40%, #08111f 100%);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { max-width: var(--max); margin: 0 auto; padding: 28px 24px 80px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(9, 18, 32, 0.72); backdrop-filter: blur(10px); position: sticky; top: 18px; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(145deg, var(--yellow), #ffe49c);
+      color: #08111f; display: grid; place-items: center; font-weight: 900; letter-spacing: .05em;
+    }
+    .brand-copy small, .eyebrow, .meta, .chip, .stat-label, .kicker { text-transform: uppercase; letter-spacing: .12em; }
+    .brand-copy small { color: var(--yellow); display: block; font-size: 11px; }
+    .brand-copy strong { font-size: 15px; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-pill, .chip {
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+    .nav-pill.active, .chip.active { color: #07111f; background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; margin-top: 28px; align-items: stretch;
+    }
+    .hero-copy, .hero-panel, .section-panel, .featured-card, .project-card, .cta-band {
+      background: linear-gradient(180deg, rgba(19,39,66,.92), rgba(10,23,39,.95));
+      border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow);
+    }
+    .hero-copy { padding: 42px; }
+    .eyebrow { color: var(--yellow); font-size: 12px; margin-bottom: 18px; }
+    h1 {
+      margin: 0; font-size: 64px; line-height: .98; letter-spacing: -0.04em; max-width: 11ch;
+    }
+    .lede { margin: 22px 0 30px; font-size: 19px; color: #d4deec; max-width: 58ch; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 14px 18px; font-weight: 700;
+      border: 1px solid transparent; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--yellow); color: #08111f; box-shadow: 0 12px 28px rgba(246,195,67,.18); }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,0.02); }
+    .btn-icon {
+      width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(8,17,31,.12);
+      font-size: 14px;
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .stat {
+      padding: 18px; background: rgba(255,255,255,0.03); border-radius: 18px; border: 1px solid rgba(255,255,255,.07);
+    }
+    .stat strong { display: block; font-size: 28px; margin-bottom: 4px; }
+    .stat-label { color: var(--muted); font-size: 11px; }
+    .hero-panel { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .mini-label { display: inline-flex; align-items: center; gap: 8px; color: var(--yellow); font-size: 12px; }
+    .video-card {
+      position: relative; overflow: hidden; min-height: 310px; border-radius: 24px; padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(3,7,13,.08), rgba(3,7,13,.68)),
+        radial-gradient(circle at 12% 10%, rgba(246,195,67,.26), transparent 26%),
+        linear-gradient(135deg, #24456d 0%, #10233b 42%, #09101d 100%);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .play {
+      position: absolute; top: 22px; right: 22px; width: 62px; height: 62px; border-radius: 50%; background: rgba(246,195,67,.96);
+      color: #07111f; display: grid; place-items: center; font-size: 22px; box-shadow: 0 15px 30px rgba(0,0,0,.32);
+    }
+    .video-grid {
+      position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 42px 42px; mask-image: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,.18));
+      pointer-events: none;
+    }
+    .video-meta { position: relative; z-index: 1; }
+    .badge-row, .action-row, .filter-row, .project-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag, .card-pill {
+      display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 12px; font-size: 12px;
+      border: 1px solid rgba(255,255,255,.09); color: #dbe8fa; background: rgba(255,255,255,.05);
+    }
+    .card-pill.primary { background: rgba(246,195,67,.12); color: #ffe59a; border-color: rgba(246,195,67,.22); }
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 42px 0 18px;
+    }
+    .section-head h2 { margin: 8px 0 0; font-size: 38px; letter-spacing: -0.03em; }
+    .section-head p { margin: 8px 0 0; color: var(--muted); max-width: 58ch; }
+    .section-panel { padding: 22px; }
+    .featured-card { padding: 22px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .featured-visual {
+      min-height: 280px; border-radius: 24px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(140deg, rgba(246,195,67,.14), transparent 38%),
+        linear-gradient(180deg, rgba(4,9,17,.08), rgba(4,9,17,.72)),
+        linear-gradient(135deg, #295177, #122640 48%, #09101d 100%);
+      padding: 26px;
+    }
+    .mock-ui {
+      position: absolute; right: 26px; bottom: 24px; left: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .mock-ui div { height: 64px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.07); }
+    .featured-content { padding: 10px 8px; }
+    .featured-content h3 { font-size: 36px; line-height: 1.02; margin: 14px 0; }
+    .featured-content p { color: #d4deec; margin: 0 0 18px; }
+    .founder { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 18px; background: linear-gradient(145deg, #f1c14a, #ffd977);
+      color: #08111f; display: grid; place-items: center; font-weight: 900;
+    }
+    .founder small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+    .project-card { padding: 18px; transition: transform .18s ease, border-color .18s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(246,195,67,.32); }
+    .thumb {
+      min-height: 176px; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); padding: 18px; position: relative; overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(4,9,17,.14), rgba(4,9,17,.7)),
+        radial-gradient(circle at top right, rgba(246,195,67,.22), transparent 24%),
+        linear-gradient(135deg, #314e74 0%, #173150 50%, #0c1728 100%);
+    }
+    .thumb::after {
+      content: ""; position: absolute; inset: auto -20% -30% auto; width: 180px; height: 180px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(103,183,255,.35), transparent 65%);
+    }
+    .thumb .play { width: 48px; height: 48px; top: 18px; right: 18px; font-size: 18px; }
+    .thumb-lines { position: absolute; inset: auto 18px 18px 18px; display: grid; gap: 8px; }
+    .thumb-lines span { display: block; height: 10px; border-radius: 999px; background: rgba(255,255,255,.16); }
+    .thumb-lines span:nth-child(1) { width: 60%; }
+    .thumb-lines span:nth-child(2) { width: 82%; }
+    .thumb-lines span:nth-child(3) { width: 46%; }
+    .meta { color: var(--yellow); font-size: 11px; margin: 14px 0 6px; }
+    .project-card h3 { margin: 0; font-size: 22px; line-height: 1.05; }
+    .project-card p { margin: 10px 0 14px; color: #d4deec; min-height: 72px; }
+    .project-actions a {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.03); color: var(--text); font-size: 13px;
+    }
+    .cta-band { margin-top: 42px; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .cta-band h3 { margin: 0 0 8px; font-size: 34px; }
+    .cta-band p { margin: 0; color: var(--muted); max-width: 62ch; }
+    @media (max-width: 1100px) {
+      .hero, .featured-card, .project-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 52px; }
+    }
+    @media (max-width: 760px) {
+      .page { padding: 16px 14px 64px; }
+      .topbar, .hero-copy, .hero-panel, .featured-card, .project-card, .cta-band { border-radius: 22px; }
+      .hero-copy { padding: 28px; }
+      h1 { font-size: 42px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .cta-band { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PF</div>
+        <div class="brand-copy">
+          <small>Product Faculty</small>
+          <strong>Student AI Project Showcase</strong>
+        </div>
+      </div>
+      <div class="nav">
+        <span class="nav-pill active">All Projects</span>
+        <span class="nav-pill">By Cohort</span>
+        <span class="nav-pill">Watch Demos</span>
+        <span class="nav-pill">AIPRD Library</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Built by Product Faculty students</div>
+        <h1>Proof that our PMs don’t just learn AI. They ship it.</h1>
+        <p class="lede">A premium showcase page for capstone projects, demo videos, AIPRDs, founder profiles, and LinkedIn credibility — designed to turn student outcomes into marketing proof.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects"><span>Explore Projects</span><span class="btn-icon">→</span></a>
+          <a class="btn btn-secondary" href="#featured"><span>Watch Featured Demo</span></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>120+</strong><span class="stat-label">Capstone projects</span></div>
+          <div class="stat"><strong>90%</strong><span class="stat-label">With demo videos</span></div>
+          <div class="stat"><strong>1 page</strong><span class="stat-label">Built for trust + conversion</span></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="mini-label">● Featured Capstone Preview</div>
+        <div class="video-card">
+          <div class="video-grid"></div>
+          <div class="play">▶</div>
+          <div class="video-meta">
+            <div class="badge-row">
+              <span class="tag">Cohort 08</span>
+              <span class="tag">AI Research Copilot</span>
+              <span class="tag">4 min demo</span>
+            </div>
+            <h3 style="margin:16px 0 8px; font-size:30px;">A featured student story can feel as strong as a case study.</h3>
+            <p style="margin:0; color:#dce6f5; max-width:46ch;">Large video-led modules help future students and enterprise buyers immediately see quality, execution, and practical outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head" id="featured">
+      <div>
+        <div class="eyebrow">Marketing-first layout</div>
+        <h2>Featured capstone with video, AIPRD, and founder proof</h2>
+        <p>This section turns the strongest student project into a showcase asset: demo first, business context second, credibility everywhere.</p>
+      </div>
+      <div class="filter-row">
+        <span class="chip active">Most Impactful</span>
+        <span class="chip">B2B AI</span>
+        <span class="chip">Ops Automation</span>
+      </div>
+    </div>
+
+    <section class="featured-card">
+      <div class="featured-visual">
+        <div class="play">▶</div>
+        <div class="badge-row" style="position:relative; z-index:1;">
+          <span class="tag">Video preview</span>
+          <span class="tag">ROI workflow</span>
+          <span class="tag">Prompt pack included</span>
+        </div>
+        <div style="position:relative; z-index:1; margin-top:24px; max-width: 360px;">
+          <div class="kicker" style="color:#9fc1e5; font-size:12px; text-transform:uppercase; letter-spacing:.12em;">Featured student project</div>
+          <div style="font-size:44px; font-weight:800; line-height:1.02; margin-top:12px;">InsightPilot</div>
+          <div style="color:#d4deec; margin-top:10px; font-size:18px;">An AI assistant that converts sales calls into launch-ready product insights for PM teams.</div>
+        </div>
+        <div class="mock-ui">
+          <div></div><div></div><div></div>
+        </div>
+      </div>
+      <div class="featured-content">
+        <div class="badge-row">
+          <span class="card-pill primary">AIPRD attached</span>
+          <span class="card-pill">LinkedIn proof</span>
+          <span class="card-pill">4:32 demo</span>
+        </div>
+        <h3>Show one project like a mini success story, not just another card.</h3>
+        <p>For Product Faculty, this becomes a high-conviction section that says: our students can identify a real product problem, frame an AI workflow, prototype it, and communicate it professionally.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="#"><span>Watch Demo</span><span class="btn-icon">▶</span></a>
+          <a class="btn btn-secondary" href="#"><span>Open AIPRD</span></a>
+          <a class="btn btn-secondary" href="#"><span>LinkedIn Profile</span></a>
+        </div>
+        <div class="founder">
+          <div class="avatar">SK</div>
+          <div>
+            <strong>Sarah Khan</strong>
+            <small>Senior Product Manager · Cohort 08</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head" id="projects">
+      <div>
+        <div class="eyebrow">Show scale without looking cluttered</div>
+        <h2>Project cards designed for scanability and trust</h2>
+        <p>Each card gives a quick overview, a visual/video cue, and direct actions to open the demo, AIPRD, founder image, and LinkedIn profile.</p>
+      </div>
+      <div class="filter-row">
+        <span class="chip active">All</span>
+        <span class="chip">Customer Research</span>
+        <span class="chip">Growth</span>
+        <span class="chip">Internal Tools</span>
+      </div>
+    </div>
+
+    <section class="project-grid">
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 08 · Growth Intelligence</div>
+        <h3>SignalDeck</h3>
+        <p>An AI workflow that converts customer interview transcripts into prioritized product opportunities and GTM recommendations.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">AL</div><div><strong>Aisha Latif</strong><small>Product Marketing Lead</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 08 · B2B Operations</div>
+        <h3>OpsCanvas AI</h3>
+        <p>A proposal copilot that drafts tailored client scopes, risks, and delivery plans using reusable prompt frameworks.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">RM</div><div><strong>Rohit Mehra</strong><small>Principal PM</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 07 · Customer Success</div>
+        <h3>Retention Radar</h3>
+        <p>An early-warning system that summarizes churn risk across tickets, NPS comments, and product usage signals.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">NP</div><div><strong>Nina Patel</strong><small>Senior PM, SaaS</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 07 · Product Discovery</div>
+        <h3>Voice of Market</h3>
+        <p>A discovery assistant that extracts friction themes from calls, reviews, and chat logs into sprint-ready opportunities.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">DT</div><div><strong>David Tran</strong><small>Lead Product Manager</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 09 · Internal AI Tools</div>
+        <h3>LaunchLens</h3>
+        <p>An internal PM copilot that drafts release notes, QA scenarios, and stakeholder updates from Jira and product docs.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">MJ</div><div><strong>Mariam Jafri</strong><small>Staff Product Manager</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="thumb"><div class="play">▶</div><div class="thumb-lines"><span></span><span></span><span></span></div></div>
+        <div class="meta">Cohort 06 · Analytics Automation</div>
+        <h3>Decision Grid</h3>
+        <p>An executive-ready dashboard that translates experiment results into strategic recommendations with supporting evidence.</p>
+        <div class="founder" style="margin: 16px 0 14px;"><div class="avatar">JK</div><div><strong>Jason Kim</strong><small>Director of Product</small></div></div>
+        <div class="project-actions">
+          <a href="#">Watch video</a><a href="#">AIPRD</a><a href="#">LinkedIn</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Suggested next build step</div>
+        <h3>Turn this into a real CMS-backed showcase page.</h3>
+        <p>Once you approve the direction, I can build the actual page with reusable card components and fields for student image, project title, short summary, video URL, AIPRD URL, and LinkedIn profile.</p>
+      </div>
+      <a class="btn btn-primary" href="#"><span>Approve this direction</span><span class="btn-icon">→</span></a>
+    </section>
+  </div>
+</body>
+</html>

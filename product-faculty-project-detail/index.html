@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Faculty Project Detail</title>
+  <link rel="stylesheet" href="../themes/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(246,195,67,.14), transparent 24%),
+        radial-gradient(circle at 90% 12%, rgba(103,183,255,.12), transparent 22%),
+        linear-gradient(180deg, #09101d 0%, #0b1525 44%, #08111f 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { max-width: 1240px; margin: 0 auto; padding: 28px 24px 80px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 14px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(10,20,34,.76); backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(145deg, var(--yellow), #ffe08d);
+      color: #08111f; font-weight: 900; display: grid; place-items: center;
+    }
+    .small, .eyebrow, .pill, .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+    .small { color: var(--yellow); display: block; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--muted); background: rgba(255,255,255,.03);
+    }
+    .pill.active { background: var(--yellow); color: #08111f; border-color: var(--yellow); font-weight: 800; }
+    .hero {
+      margin-top: 26px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px;
+    }
+    .panel {
+      border-radius: 28px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,33,56,.95), rgba(10,19,33,.97));
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+    .hero-copy { padding: 34px; }
+    .eyebrow { color: var(--yellow); margin-bottom: 14px; }
+    h1 {
+      margin: 0; font-size: 58px; line-height: .98; letter-spacing: -0.045em; max-width: 10ch;
+    }
+    .lede { margin: 18px 0 22px; color: #d6e0ee; font-size: 18px; max-width: 58ch; }
+    .meta-row, .action-row, .stat-row, .resource-row, .tag-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04); color: #dce7f7; font-size: 12px;
+    }
+    .chip.primary { background: rgba(246,195,67,.13); color: #ffe7a6; border-color: rgba(246,195,67,.26); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 999px;
+      font-weight: 800; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--yellow); color: #08111f; }
+    .btn-secondary { background: rgba(255,255,255,.03); color: var(--text); border-color: var(--line); }
+    .icon {
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(8,17,31,.12); font-size: 14px;
+    }
+    .stat-row { margin-top: 22px; }
+    .stat {
+      flex: 1 1 0; min-width: 150px; padding: 16px 18px; border-radius: 18px;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
+    }
+    .stat strong { display: block; font-size: 28px; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .media-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .video {
+      min-height: 360px; border-radius: 24px; position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.09);
+      background:
+        linear-gradient(180deg, rgba(3,7,13,.10), rgba(3,7,13,.74)),
+        radial-gradient(circle at top right, rgba(246,195,67,.22), transparent 26%),
+        linear-gradient(135deg, #31557a 0%, #17314f 48%, #09101d 100%);
+      padding: 24px;
+    }
+    .gridfx {
+      position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 40px 40px; mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.2));
+    }
+    .play {
+      position: absolute; top: 22px; right: 22px; width: 62px; height: 62px; border-radius: 50%;
+      background: var(--yellow); color: #08111f; display: grid; place-items: center; font-size: 22px;
+      box-shadow: 0 16px 30px rgba(0,0,0,.35);
+    }
+    .video h2 { position: relative; z-index: 1; margin: 100px 0 10px; font-size: 36px; line-height: 1.06; max-width: 11ch; }
+    .video p { position: relative; z-index: 1; margin: 0; color: #d7e3f3; max-width: 34ch; }
+    .wire { position: absolute; left: 22px; right: 22px; bottom: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .wire span { height: 58px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.08); }
+    .content-grid {
+      margin-top: 22px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px;
+    }
+    .left-stack, .right-stack { display: grid; gap: 22px; }
+    .section { padding: 24px; }
+    .section h3 { margin: 10px 0 12px; font-size: 32px; letter-spacing: -0.03em; }
+    .section p { margin: 0; color: #d5e0ef; line-height: 1.65; }
+    .bullet-list { display: grid; gap: 14px; margin-top: 18px; }
+    .bullet {
+      padding: 16px 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+    }
+    .bullet strong { display: block; margin-bottom: 6px; }
+    .founder-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center;
+      padding: 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+    }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(145deg, var(--yellow), #ffe394);
+      color: #08111f; font-weight: 900; display: grid; place-items: center; font-size: 24px;
+    }
+    .resource {
+      padding: 16px 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .resource strong { display: block; margin-bottom: 4px; }
+    .resource span { color: var(--muted); font-size: 13px; }
+    .mini-btn {
+      padding: 10px 14px; border-radius: 999px; background: var(--yellow); color: #08111f; font-weight: 800; white-space: nowrap;
+    }
+    .gallery {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px;
+    }
+    .shot {
+      min-height: 118px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg, rgba(4,9,17,.14), rgba(4,9,17,.68)),
+        linear-gradient(135deg, #2f5276, #15304e 50%, #0b1627 100%);
+      position: relative; overflow: hidden;
+    }
+    .shot::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: 14px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.16);
+      box-shadow: 0 -18px 0 rgba(255,255,255,.12), 0 -36px 0 rgba(255,255,255,.08);
+    }
+    .related-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px;
+    }
+    .related {
+      padding: 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+    }
+    .related h4 { margin: 10px 0 8px; font-size: 22px; }
+    .related p { margin: 0 0 14px; color: #d4dfef; font-size: 14px; }
+    @media (max-width: 1080px) {
+      .hero, .content-grid, .related-grid, .gallery { grid-template-columns: 1fr; }
+      h1 { font-size: 48px; max-width: 12ch; }
+    }
+    @media (max-width: 760px) {
+      .page { padding: 16px 14px 56px; }
+      .topbar { border-radius: 24px; }
+      .hero-copy, .section, .media-panel { padding: 22px; }
+      h1 { font-size: 40px; }
+      .wire { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">PF</div>
+        <div>
+          <span class="small">Product Faculty</span>
+          <strong>Student Project Showcase</strong>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill">← Back to all projects</span>
+        <span class="pill">Cohort 08</span>
+        <span class="pill active">PromptOps HQ</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">Cohort 08 · Featured student project</div>
+        <h1>PromptOps HQ</h1>
+        <p class="lede">This is how the page can look after someone clicks into a student project: a premium detail page with the demo video first, then the business problem, AI PRD, screenshots, student profile, and LinkedIn proof.</p>
+        <div class="meta-row">
+          <span class="chip primary">4:18 demo video</span>
+          <span class="chip">AI PRD attached</span>
+          <span class="chip">Prompt pack included</span>
+          <span class="chip">B2B Product Ops</span>
+        </div>
+        <div class="action-row" style="margin-top:20px;">
+          <a class="btn btn-primary" href="#"><span>Watch demo</span><span class="icon">▶</span></a>
+          <a class="btn btn-secondary" href="#">Open AI PRD</a>
+          <a class="btn btn-secondary" href="#">View LinkedIn</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>1</strong><span>Clear problem statement</span></div>
+          <div class="stat"><strong>3</strong><span>Core workflow screens</span></div>
+          <div class="stat"><strong>5 min</strong><span>Fast evaluation for visitors</span></div>
+        </div>
+      </div>
+
+      <div class="panel media-panel">
+        <div class="video">
+          <div class="gridfx"></div>
+          <div class="play">▶</div>
+          <div class="tag-row" style="position:relative; z-index:1;">
+            <span class="chip">Video preview</span>
+            <span class="chip">Launch workflows</span>
+            <span class="chip">PM automation</span>
+          </div>
+          <h2>Demo-led project storytelling</h2>
+          <p>A large hero video area gives the detail page a stronger, more professional feel than just opening another plain card.</p>
+          <div class="wire"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="left-stack">
+        <div class="panel section">
+          <div class="eyebrow">What this project does</div>
+          <h3>Business problem, workflow, and why it matters</h3>
+          <p>PromptOps HQ helps product managers turn scattered launch notes, support signals, and stakeholder inputs into clean briefs, launch messaging, and internal updates. Instead of just showcasing a title, this page explains the problem being solved and why the project is relevant.</p>
+          <div class="bullet-list">
+            <div class="bullet"><strong>Problem</strong> PM teams lose time rewriting the same launch assets across docs, Slack, and meetings.</div>
+            <div class="bullet"><strong>AI workflow</strong> The system organizes inputs, drafts assets, and adapts them for different audiences.</div>
+            <div class="bullet"><strong>Outcome</strong> Visitors instantly understand the student’s product thinking, not just the final artifact.</div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="eyebrow">Product screenshots</div>
+          <h3>Visual proof from the project</h3>
+          <p>This area can show real screenshots or images uploaded by the student so the page feels more credible and less text-heavy.</p>
+          <div class="gallery">
+            <div class="shot"></div>
+            <div class="shot"></div>
+            <div class="shot"></div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="eyebrow">Related student projects</div>
+          <h3>Keep visitors exploring more work</h3>
+          <div class="related-grid">
+            <div class="related"><span class="chip">Cohort 08</span><h4>Research Relay</h4><p>Discovery insights from interviews and call notes.</p><a class="pill active" href="#">Open project</a></div>
+            <div class="related"><span class="chip">Cohort 07</span><h4>Launch Drafts</h4><p>Reusable AI workflows for launch messaging.</p><a class="pill active" href="#">Open project</a></div>
+            <div class="related"><span class="chip">Cohort 09</span><h4>Exec Signal Board</h4><p>Decision-ready summaries for product leaders.</p><a class="pill active" href="#">Open project</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="panel section">
+          <div class="eyebrow">Builder profile</div>
+          <h3>Student credibility block</h3>
+          <div class="founder-card">
+            <div class="avatar">PN</div>
+            <div>
+              <strong style="font-size:22px;">Priya Nair</strong>
+              <div style="color:#d7e1f1; margin:6px 0 8px;">Product Strategy Lead · Cohort 08</div>
+              <div style="color:var(--muted);">A short bio can live here so the visitor understands who built the project and their professional context.</div>
+            </div>
+          </div>
+          <div class="resource-row" style="margin-top:16px; display:grid; gap:12px;">
+            <div class="resource"><div><strong>LinkedIn profile</strong><span>Professional background and current role</span></div><a class="mini-btn" href="#">Open</a></div>
+            <div class="resource"><div><strong>Demo video</strong><span>Hosted on Loom, YouTube, or Vimeo</span></div><a class="mini-btn" href="#">Watch</a></div>
+            <div class="resource"><div><strong>AI PRD</strong><span>Structured product requirements and prompts</span></div><a class="mini-btn" href="#">Read</a></div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="eyebrow">Project impact</div>
+          <h3>What visitors should learn from this project</h3>
+          <p>This section can show why the project matters: the workflow it improves, the quality of product thinking behind it, and what makes it a strong example of Product Faculty outcomes.</p>
+          <div class="bullet-list">
+            <div class="bullet"><strong>Execution quality</strong> The project demonstrates how the student framed a real operational pain point and turned it into a practical AI workflow.</div>
+            <div class="bullet"><strong>Communication value</strong> The visitor can review the demo, the AI PRD, and the student profile without leaving the page.</div>
+            <div class="bullet"><strong>Marketing value</strong> Each detail page becomes a mini case study that helps future students and partners trust the Product Faculty brand.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
